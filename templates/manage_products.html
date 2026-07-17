@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Products</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef3ff;
+}
+
+.header{
+    background:linear-gradient(90deg,#4f46e5,#9333ea);
+    color:white;
+    padding:25px;
+    text-align:center;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+th{
+    background:#4f46e5;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f8f8ff;
+}
+
+.btn{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.edit{
+    background:#22c55e;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+.add-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    background:#4f46e5;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+📦 Manage Products
+
+</div>
+
+<div class="container">
+
+<a href="/add_product" class="add-btn">
+
+➕ Add New Product
+
+</a>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Product</th>
+
+<th>Category</th>
+
+<th>Price</th>
+
+<th>Stock</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product[0] }}</td>
+
+<td>{{ product[1] }}</td>
+
+<td>{{ product[2] }}</td>
+
+<td>₹{{ product[3] }}</td>
+
+<td>{{ product[4] }}</td>
+
+<td>
+<a href="/edit_product/{{ product[0] }}" class="btn edit">
+Edit
+</a>
+</td>
+
+<td>
+<a href="/delete_product/{{ product[0] }}" class="btn delete">
+Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

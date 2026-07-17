@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Wishlist</title>
+    
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef3ff;
+}
+
+.header{
+    background:linear-gradient(90deg,#ec4899,#db2777);
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+th{
+    background:#ec4899;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#fdf2f8;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background:#4f46e5;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+}
+.remove-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#e53935;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.remove-btn:hover{
+    background:#c62828;
+}
+.cart-btn{
+    background:#2874f0;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.cart-btn:hover{
+    background:#1d5ed8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+❤️ My Wishlist
+
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Move to Cart</th>
+    <th>Remove</th>
+</tr>
+{% if items %}
+{% for item in items %}
+
+<tr>
+    <td>{{ item[1] }}</td>
+    <td>₹{{ item[2] }}</td>
+    <td>
+        <a href="{{ url_for('remove_from_wishlist', wishlist_id=item[0]) }}"
+            class="remove-btn"
+            onclick="return confirm('remove this product from your wishlist')">
+             🗑 Remove
+        </a>
+    </td>
+    <td>
+        <a href="{{ url_for('move_to_cart', wishlist_id=item[0]) }}"
+            class="cart-btn">
+             🛒 Move to Cart
+        </a>
+    </td>
+</tr>
+{% endfor %}
+{% else %}
+
+<div style="text-align:center; margin-top:60px;">
+    <h2>❤️ Your wishlist is empty</h2>
+    <p>Add your favourite products to the wishlist.</p>
+</div>
+
+{% endif %}
+
+</table>
+
+<center>
+
+<a href="/" class="back-btn">
+
+⬅ Continue Shopping
+
+</a>
+
+</center>
+
+</div>
+
+</body>
+
+</html>

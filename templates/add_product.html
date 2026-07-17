@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Add Product</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#eef3ff;
+}
+
+.box{
+
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+h2{
+
+    text-align:center;
+    color:#4f46e5;
+
+}
+
+input{
+
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+
+}
+
+button{
+
+    width:100%;
+    padding:14px;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#372aac;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>➕ Add New Product</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="product_name"
+placeholder="Product Name"
+required>
+
+<input
+type="text"
+name="category"
+placeholder="Category"
+required>
+
+<input
+type="number"
+name="price"
+placeholder="Price"
+required>
+
+<input
+type="number"
+name="stock"
+placeholder="Stock"
+required>
+
+<button>
+
+Add Product
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> ShopSphere </title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef3ff;
+            margin:0;
+        }
+        .navbar{
+            background:linear-gradient(135deg, #06B6D4, #3B82F6);
+            color:#ffffff;
+            padding:18px 40px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+        .products{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            margin-top:20px;
+        }
+
+        .card{
+            width:270px;
+            background:white;
+            margin:20px;
+            padding:20px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,0.15);
+            transition:0.3s;
+        }
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 18px 30px rgba(0,0,0,0.25);
+        }
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:12px;
+        }
+
+        button{
+            border:none;
+            cursor:pointer;
+            transition:.3s;
+            color:white;
+        }
+        button:hover{
+            transform:scale(1.05);
+        }
+        .hero{
+            background:linear-gradient(90deg,#4338CA,#7E22CE);
+            color:white;
+            text-align:center;
+            padding:80px 20px;
+        }
+        .hero h1{
+            font-size:52px;
+            margin-bottom:15px;
+            text-shadow:2px 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero p{
+            font-size:22px;
+            margin-bottom:15px;
+        }
+        .hero h2{
+            font-size:30px;
+            color:#ffe066;
+            margin-bottom:30px;
+        }
+        .categories{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:25px;
+            padding:40px 20px;
+            background:#ffffff;
+        }
+        .category-card{
+            width:220px;
+            background:white;
+            border-radius:20px;
+            padding:25px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,0.12);
+            transition:0.3s;
+            text-decoration:none;
+            color:#333;
+        }
+        .category-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(0,0,0,0.18);
+        }
+        .category-card .icon{
+            font-size:50px;
+        }
+        .category-card h3{
+            margin:15px 0 8px;
+        }
+        .category-card p{
+            color:gray;
+            font-size:15px;
+        }
+        .shop-btn{
+            width:220px;
+            background:linear-gradient(90deg,#f59e0b,#f97316);
+            color:white;
+            border:none;
+            padding:15px;
+            border-radius:35px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        .add-cart-btn{
+            width:100%;
+            padding:12px;
+            border-radius:25px;
+            background:linear-gradient(90deg,#10b981,#22c55e);
+            font-size:16px;
+        }
+        .search-btn{
+            width:140px;
+            padding:12px;
+            border-radius:25px;
+            background:#4f46e5;
+            margin-left:10px;
+        }
+        .filter-btn{
+            width:160px;
+            margin:6px;
+            padding:12px;
+            border-radius:25px;
+            background:#22c55e;
+        }
+        .shop-btn:hover{
+            transform:scale(1.08);
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+        }
+        .footer{
+            background:#1e293b;
+            color:white;
+            padding:40px 20px;
+            margin-top:50px;
+        }
+        .footer-container{
+            display:flex;
+            justify-content:space-around;
+            flex-wrap:wrap;
+        }
+        .footer h2,
+        .footer h3{
+            color:#facc15;
+        }
+        .footer p,
+        .footer a{
+            color:#ddd;
+            text-decoration:none;
+            line-height:30px;
+        }
+        .footer a:hover{
+            color:white;
+        }
+        .copyright{
+            text-align:center;
+            margin-top:30px;
+            border-top:1px solid gray;
+            padding-top:20px;
+            color:#bbb;
+        }
+    </style>
+</head>
+
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                background:#d4edda;
+                color:#155724;
+                padding:15px;
+                margin:20px;
+                border-radius:10px;
+                text-align:center;
+                font-weight:bold;
+                border:1px solid #c3e6cb;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="navbar">
+    <div style="font-size:30px; font-weight:bold;">
+        🛒 ShopSphere
+    </div>
+
+    <div style="font-size:15px; font-style:italic; margin-top:5px;">
+        Shop Smart. Shop Easy.
+    </div>
+
+    <div style="margin-top:15px;">
+        <a href="/" style="color:white; text-decoration:none; margin:15px;">Home</a>
+
+        <a href="/login" style="color:white; text-decoration:none; margin:15px;">Login</a>
+
+        <a href="/signup" style="color:white; text-decoration:none; margin:15px;">Signup</a>
+
+        <a href="/cart" style="color:white; text-decoration:none; margin:15px;">Cart</a>
+        <a href="/wishlist"
+        style="color:white; text-decoration:none; margin:15px;">
+            ❤️ Wishlist
+        </a>
+        <a href="/orders" style="color:white; text-decoration:none; margin:15px;">
+            My Orders
+        </a>
+        <a href="/logout"
+        style="color:white; text-decoration:none; margin:15px;">
+        Logout
+        </a>
+        <a href="/payments" style="color:white; text-decoration:none; margin:15px;">
+            Payments
+        </a>
+        <a href="/admin"
+        style="color:white;
+        text-decoration:none;
+        margin:15px;">
+        Admin
+        </a>
+    </div>
+</div>
+<div class="hero">
+
+    <h1>🛒 Welcome to ShopSphere</h1>
+
+    <p>India's Favourite Online Shopping Destination</p>
+
+    <h2>🔥 Flat 50% OFF on Electronics</h2>
+
+    <a href="#products">
+        <button class="shop-btn">
+            🛍 Shop Now
+        </button>
+    </a>
+</div>
+<div class="categories">
+    <a href="{{ url_for('home', category='Footwear') }}" class="category-card">
+        <div class="icon">👟</div>
+        <h3>Footwear</h3>
+        <p>Stylish shoes for every occasion</p>
+    </a>
+    <a href="{{ url_for('home', category='Electronics') }}" class="category-card">
+        <div class="icon">⌚</div>
+        <h3>Electronics</h3>
+        <p>Latest gadgets & smart devices</p>
+    </a>
+    <a href="{{ url_for('home', category='Accessories') }}" class="category-card">    
+        <div class="icon">🎒</div>
+        <h3>Accessories</h3>
+        <p>Bags and daily essentials</p>
+    </a>
+    <a href="{{ url_for('home', category='Clothing') }}" class="category-card">
+        <div class="icon">👕</div>
+        <h3>Clothing</h3>
+        <p>Trendy fashion for everyone</p>
+    </a>
+    <a href="{{ url_for('home', category='Home & Kitchen') }}" class="category-card">
+        <div class="icon">🏠</div>
+        <h3>Home & Kitchen</h3>
+        <p>Essentials for everyday living</p>
+    </a>
+</div>
+<div style="text-align:center; margin:25px;">
+
+    <form action="/" method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="🔍 Search products..."
+            style="
+                width:320px;
+                padding:12px;
+                border-radius:25px;
+                border:1px solid #ccc;
+                font-size:16px;
+            ">
+            <button class="search-btn">
+                Search 
+            </button>
+    </form>
+
+</div>
+
+<div class="products" id="products">
+
+{% for product in products %}
+
+<div class="card">
+    <img src="{{ url_for('static', filename='images/' + product[5]) }}">
+    <h3>
+    <a href="/product/{{ product[0] }}"
+    style="text-decoration:none;color:black;">
+    {{ product[1] }}
+    </a>
+    </h3>
+    
+    <div style="color:gold;font-size:20px;">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <p>{{ product[2] }}</p>
+
+    <h2 style="color:#e11d48;">
+        ₹{{ product[3] }}
+    </h2>
+    <p>Stock: {{ product[4] }}</p>
+    <a href="/add_to_wishlist/{{ product[0] }}">
+        <button style="background:#ec4899; margin-bottom:10px;">
+            ❤️ Wishlist
+        </button>
+    /a>
+    <a href="/add_to_cart/{{ product[0] }}">
+        <button class="add-cart-btn">
+            🛒 Add to Cart
+        </button>
+    </a>
+</div>
+
+{% endfor %}
+
+</div>
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div>
+
+<h2>🛒 ShopSphere</h2>
+
+<p>
+Your one-stop destination for online shopping.
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<p><a href="/">Home</a></p>
+
+<p><a href="/cart">Cart</a></p>
+
+<p><a href="/login">Login</a></p>
+
+<p><a href="/signup">Signup</a></p>
+
+</div>
+
+<div>
+
+<h3>Contact Us</h3>
+
+<p>📧 shopsphere@gmail.com</p>
+
+<p>📞 +91 9876543210</p>
+
+<p>📍 Delhi, India</p>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 ShopSphere. All Rights Reserved.
+
+</div>
+
+</footer>
+</body>
+</html>

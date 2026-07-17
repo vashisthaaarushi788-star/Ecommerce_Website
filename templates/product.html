@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>{{ product[1] }}</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#eef3ff;
+    margin:0;
+}
+
+.container{
+    width:80%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px gray;
+    display:flex;
+    gap:40px;
+}
+
+img{
+    width:350px;
+    height:350px;
+    border-radius:20px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.price{
+    color:#e11d48;
+    font-size:35px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div>
+
+</div>
+<img src="{{ url_for('static', filename='images/' + product[5]) }}"
+     alt="{{ product[1] }}"
+     style="width:300px; border-radius:15px;">
+<div>
+
+<h1>{{ product[1] }}</h1>
+
+<h2>{{ product[2] }}</h2>
+
+<p class="price">
+₹{{ product[3] }}
+</p>
+
+<p>
+Stock Available :
+{{ product[4] }}
+</p>
+
+<a href="/add_to_cart/{{ product[0] }}">
+<button>
+🛒 Add to Cart
+</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

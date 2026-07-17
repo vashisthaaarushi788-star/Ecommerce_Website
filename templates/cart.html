@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart </title>
+
+    <style>
+     body{
+        font-family:Arial, sans-serif;
+        background:#eef3ff;
+        margin:0;
+    }
+    h1{
+        text-align:center;
+        color:#4f46e5;
+        margin-top:30px;
+    }
+    .cart-container{
+        width:85%;
+        margin:auto;
+    }
+    .cart-card{
+        display:flex;
+        align-items:center;
+        background:white;
+        margin:20px;
+        padding:20px;
+        border-radius:20px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+    .cart-card img{
+        width:150px;
+        height:150px;
+        border-radius:15px;
+        margin-right:30px;
+    }
+    .details{
+        flex: 1;
+    }
+    .price{
+        color:#e11d48;
+        font-size:28px;
+        font-weight:bold;
+    }
+    button{
+        background:#22c55e;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:25px;
+        cursor:pointer;
+        font-size:16px;
+    }
+    button:hover{
+        background:#16a34a;
+    }   
+    </style>
+
+</head>
+
+<body>
+<h1>🛒 My Shopping Cart</h1>
+
+<div class="cart-container">
+{% if items%}
+{% for item in items %}
+
+<div class="cart-card">
+
+    <!-- Product Image -->
+
+    {% if item[2] == "Nike Shoes" %}
+        <img src="{{ url_for('static', filename='images/nike.jpg') }}">
+
+    {% elif item[2] == "Smart Watch" %}
+        <img src="{{ url_for('static', filename='images/watch.jpg') }}">
+
+    {% elif item[2] == "Laptop Bag" %}
+        <img src="{{ url_for('static', filename='images/bag.jpg') }}">
+    {% endif %}
+
+    <div class="details">
+
+        <h2>{{ item[2] }}</h2>
+
+        <p class="price">₹{{ item[3] }}</p>
+
+        <div style="margin:15px 0;">
+            <a href="/decrease_quantity/{{ item[0] }}">
+                <button style="background:#ef4444; width:40px;">-</button>
+            </a>
+            <span style="font-size:20px; margin:0 15px;">
+                {{ item[5] }}
+            </span>
+            <a href="/increase_quantity/{{ item[0] }}">
+                <button style="background:#22c55e; width:40px;">+</button>
+            </a>
+
+</div>
+
+        <h3>Total : ₹{{ item[6] }}</h3>
+        <a href="/remove_from_cart/{{ item[0] }}">
+            <button style="background:#ef4444; margin-top:10px;">
+                ❌ Remove
+            </button>
+        </a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div style="
+    text-align:center;
+    padding:60px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin:20px;
+">
+    <h2>🛒 Your cart is empty</h2>
+    <p>Add products to your cart and start shopping!</p>
+
+    <a href="/">
+        <button style="margin-top:20px;">
+            Continue Shopping
+        </button>
+    </a>
+</div>
+{% endif %}
+</div>
+
+</div>
+{% if items %}
+<hr>
+
+<div style="text-align:center; margin-top:30px;">
+
+    <h2 style="color:#e11d48;">
+        Grand Total : ₹{{ grand_total }}
+    </h2>
+
+    <br>
+
+    <a href="/">
+        <button>
+            Continue Shopping
+        </button>
+    </a>
+
+    <a href="/place_order">
+        <button style="background:#2563eb;">
+            Place Order
+        </button>
+    </a>
+
+</div>
+{% endif %}
+</body>
+</html>
