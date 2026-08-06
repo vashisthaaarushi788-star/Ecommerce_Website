@@ -1,0 +1,48 @@
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+.navbar{
+    background:linear-gradient(135deg,#06B6D4,#3B82F6);
+    color:#ffffff;
+    padding:18px 40px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar .logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.navbar .tagline{
+    font-size:15px;
+    font-style:italic;
+    margin-top:5px;
+}
+
+.nav-links{
+    margin-top:15px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-size:16px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#ffe066;
+}
+.welcome-user{
+    margin-top:10px;
+    font-size:16px;
+    color:white;
+    font-weight:bold;
+}

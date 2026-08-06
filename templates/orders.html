@@ -2,8 +2,8 @@
 <html>
 
 <head>
-
-<title>My Orders</title>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 
 <style>
 
@@ -62,7 +62,7 @@ button:hover{
 </head>
 
 <body>
-
+    {% include 'navbar.html' %}
 <h1>📦 My Orders</h1>
 
 <table>

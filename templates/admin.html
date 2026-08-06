@@ -2,9 +2,8 @@
 <html>
 
 <head>
-
-<title>Admin Panel</title>
-
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 <style>
 
 body{
@@ -99,7 +98,7 @@ button{
 </head>
 
 <body>
-
+    {% include 'navbar.html' %}
 <div class="header">
 
 🛒 ShopSphere Admin Panel

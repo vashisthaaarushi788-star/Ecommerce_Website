@@ -2,9 +2,8 @@
 <html>
 
 <head>
-
-<title>Payment History</title>
-
+    <title>Payment History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 <style>
 
 body{
@@ -58,7 +57,7 @@ tr:hover{
 </head>
 
 <body>
-
+    {% include 'navbar.html' %}
 <h1>💳 Payment History</h1>
 
 <table>

@@ -1,0 +1,37 @@
+<div class="navbar">
+
+    <div class="logo">
+        🛒 ShopSphere
+    </div>
+
+    <div class="tagline">
+        Shop Smart. Shop Easy.
+    </div>
+    {% if 'username' in session %}
+    <div class="welcome-user">
+        👋 Welcome, <b>{{ session['username'] }}</b>
+    </div>
+    {% endif %}
+    <div class="nav-links">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/cart">🛒 Cart</a>
+
+        <a href="/wishlist">❤️ Wishlist</a>
+
+        <a href="/orders">📦 My Orders</a>
+
+        <a href="/payments">💳 Payments</a>
+
+        <a href="/profile">👤 Profile</a>
+
+        {% if 'user_id' in session %}
+            <a href="/logout">🚪 Logout</a>
+        {% else %}
+            <a href="/login">🔑 Login</a>
+        {% endif %}
+
+    </div>
+
+</div>

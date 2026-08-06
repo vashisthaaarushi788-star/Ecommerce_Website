@@ -210,32 +210,37 @@
     </div>
 
     <div style="margin-top:15px;">
-        <a href="/" style="color:white; text-decoration:none; margin:15px;">Home</a>
+        <a href="/" style="color:white; text-decoration:none; margin:15px;">🏠Home</a>
 
-        <a href="/login" style="color:white; text-decoration:none; margin:15px;">Login</a>
+        <a href="/login" style="color:white; text-decoration:none; margin:15px;">🔐Login</a>
+        <a href="/signup" style="color:white; text-decoration:none; margin:15px;">📝Signup</a>
 
-        <a href="/signup" style="color:white; text-decoration:none; margin:15px;">Signup</a>
-
-        <a href="/cart" style="color:white; text-decoration:none; margin:15px;">Cart</a>
+        <a href="/cart" style="color:white; text-decoration:none; margin:15px;">🛒Cart</a>
         <a href="/wishlist"
         style="color:white; text-decoration:none; margin:15px;">
             ❤️ Wishlist
         </a>
         <a href="/orders" style="color:white; text-decoration:none; margin:15px;">
-            My Orders
+            📦My Orders
         </a>
         <a href="/logout"
         style="color:white; text-decoration:none; margin:15px;">
-        Logout
+        🚪Logout
         </a>
         <a href="/payments" style="color:white; text-decoration:none; margin:15px;">
-            Payments
+            💳Payments
         </a>
         <a href="/admin"
         style="color:white;
         text-decoration:none;
         margin:15px;">
-        Admin
+        ⚙️Admin
+        </a>
+        <a href="/profile"
+        style="color:white;
+        text-decoration:none;
+        margin:15px;">
+        👤 Profile
         </a>
     </div>
 </div>
@@ -280,6 +285,8 @@
         <p>Essentials for everyday living</p>
     </a>
 </div>
+
+<div class="products" id="products">
 <div style="text-align:center; margin:25px;">
 
     <form action="/" method="GET">
@@ -295,15 +302,49 @@
                 border:1px solid #ccc;
                 font-size:16px;
             ">
-            <button class="search-btn">
-                Search 
-            </button>
+        <button class="search-btn">
+            Search
+        </button>
+
     </form>
 
 </div>
 
-<div class="products" id="products">
+<!-- ⭐ ADD THE SORT DROPDOWN HERE ⭐ -->
 
+<div style="text-align:center; margin-bottom:25px;">
+<form method="GET" action="/">
+
+<input type="hidden" name="search" value="{{ request.args.get('search','') }}">
+<input type="hidden" name="category" value="{{ request.args.get('category','') }}">
+    <label style="font-size:18px; font-weight:bold;">
+🔽 Sort By :
+</label>
+<select
+name="sort"
+onchange="this.form.submit()"
+style="
+padding:10px;
+border-radius:10px;
+font-size:16px;
+">
+<option value="">Default</option>
+
+<option value="low">💰 Price: Low → High</option>
+
+<option value="high">💰 Price: High → Low</option>
+
+<option value="az">🔤 Name: A → Z</option>
+
+<option value="za">🔤 Name: Z → A</option>
+
+</select>
+
+</form>
+
+</div>
+
+<div class="products" id="products">
 {% for product in products %}
 
 <div class="card">
@@ -329,7 +370,7 @@
         <button style="background:#ec4899; margin-bottom:10px;">
             ❤️ Wishlist
         </button>
-    /a>
+    </a>
     <a href="/add_to_cart/{{ product[0] }}">
         <button class="add-cart-btn">
             🛒 Add to Cart

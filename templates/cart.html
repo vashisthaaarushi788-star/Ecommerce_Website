@@ -2,7 +2,7 @@
 <html>
 <head>
     <title>Shopping Cart </title>
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
     <style>
      body{
         font-family:Arial, sans-serif;
@@ -58,6 +58,7 @@
 </head>
 
 <body>
+    {% include 'navbar.html' %}
 <h1>🛒 My Shopping Cart</h1>
 
 <div class="cart-container">
@@ -96,7 +97,6 @@
             </a>
 
 </div>
-
         <h3>Total : ₹{{ item[6] }}</h3>
         <a href="/remove_from_cart/{{ item[0] }}">
             <button style="background:#ef4444; margin-top:10px;">

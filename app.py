@@ -1,8 +1,8 @@
-from flask import Flask, render_template, request, redirect, url_for,flash
+from flask import Flask, render_template, request, redirect, url_for,flash,session
 import mysql.connector
 from datetime import date
 app = Flask(__name__)
-app.secret_key="shopsphere123"
+app.secret_key = "shopsphere_secret_key"
 
 def connect_db():
     return mysql.connector.connect(
@@ -16,6 +16,7 @@ def home():
 
     search = request.args.get('search')
     category = request.args.get('category')
+    sort = request.args.get('sort')
 
     conn = connect_db()
     cursor = conn.cursor()
@@ -30,9 +31,16 @@ def home():
     if category:
         query += " AND category=%s"
         values.append(category)
+    if sort == "low":
+        query += " ORDER BY price ASC"
+    elif sort == "high":
+        query += " ORDER BY price DESC"
+    elif sort == "az":
+        query += " ORDER BY product_name ASC"
+    elif sort == "za":
+        query += " ORDER BY product_name DESC"
 
     cursor.execute(query, values)
-
     products = cursor.fetchall()
 
     cursor.close()
@@ -93,8 +101,10 @@ def login():
         conn.close()
 
         if user:
+            session['user_id'] = user[0]
+            session['username'] = user[1]
+            flash(f"👋 Welcome {user[1]}!")
             return redirect(url_for('home'))
-
         else:
             flash("❌ Invalid Username or Password!")
             return redirect(url_for('login'))
@@ -105,8 +115,13 @@ def add_to_cart(product_id):
     conn = connect_db()
     cursor = conn.cursor()
 
-    customer_id = 101
-
+    user_id = session['user_id']
+    cursor.execute("""
+    SELECT customer_id
+    FROM customers
+    WHERE user_id=%s
+    """, (user_id,))
+    customer_id = cursor.fetchone()[0]
     # Get product price
     cursor.execute(
         "SELECT price FROM products WHERE product_id=%s",
@@ -135,36 +150,16 @@ def add_to_cart(product_id):
     if stock == 0:
         cursor.close()
         conn.close()
-        return """
-        <h2 style='color:red;text-align:center;margin-top:80px;'>
-        ❌ Product is Out of Stock
-        </h2>
-        <center>
-            <a href='/'>
-                <button style='padding:12px 25px;'>
-                    Back to Home
-                </button>
-            </a>
-        </center>
-        """
+        flash("❌ This product is currently out of stock.")
+        return redirect(url_for('product', product_id=product_id))
     if item:
 
         new_quantity = item[0] + 1
         if new_quantity > stock:
             cursor.close()
             conn.close()
-            return f"""
-            <h2 style='color:red;text-align:center;margin-top:80px;'>
-            ❌ Only {stock} item(s) available in stock.
-            </h2>
-            <center>
-                <a href='/cart'>
-                    <button style='padding:12px 25px;'>
-                        Back to Cart
-                    </button>
-                </a>
-            </center>
-            """
+        flash(f"❌ Only {stock} item(s) available in stock.")
+        return redirect(url_for('cart'))    
         new_subtotal = new_quantity * price
         cursor.execute(
             """
@@ -191,12 +186,35 @@ def add_to_cart(product_id):
     cursor.close()
     conn.close()
 
-    return redirect(url_for('home'))
+    flash("🛒 Product added to cart successfully!")
+    return redirect(url_for('product', product_id=product_id))
 @app.route('/cart')
 def cart():
 
+    if 'user_id' not in session:
+        flash("Please login first.")
+        return redirect(url_for('login'))
+
     conn = connect_db()
     cursor = conn.cursor()
+
+    user_id = session['user_id']
+
+    cursor.execute("""
+    SELECT customer_id
+    FROM customers
+    WHERE user_id=%s
+    """, (user_id,))
+
+    customer = cursor.fetchone()
+
+    if not customer:
+        flash("Customer profile not found.")
+        cursor.close()
+        conn.close()
+        return redirect(url_for('home'))
+
+    customer_id = customer[0]
 
     cursor.execute("""
     SELECT cart.cart_id,
@@ -209,8 +227,8 @@ def cart():
     FROM cart
     JOIN products
     ON cart.product_id = products.product_id
-    WHERE cart.customer_id = 101
-    """)
+    WHERE cart.customer_id=%s
+    """, (customer_id,))
 
     items = cursor.fetchall()
 
@@ -812,32 +830,57 @@ def admin_payments():
 @app.route('/add_to_wishlist/<int:product_id>')
 def add_to_wishlist(product_id):
 
+    if 'user_id' not in session:
+        flash("Please login first.")
+        return redirect(url_for('login'))
+
     conn = connect_db()
     cursor = conn.cursor()
 
-    customer_id = 101
+    user_id = session['user_id']
+
+    cursor.execute("""
+    SELECT customer_id
+    FROM customers
+    WHERE user_id=%s
+    """, (user_id,))
+
+    customer = cursor.fetchone()
+
+    if not customer:
+        flash("Customer profile not found.")
+        cursor.close()
+        conn.close()
+        return redirect(url_for('home'))
+
+    customer_id = customer[0]
 
     cursor.execute("""
     SELECT *
     FROM wishlist
     WHERE customer_id=%s
     AND product_id=%s
-    """,(customer_id,product_id))
+    """, (customer_id, product_id))
 
     item = cursor.fetchone()
 
     if not item:
 
         cursor.execute("""
-        INSERT INTO wishlist(customer_id,product_id)
-        VALUES(%s,%s)
-        """,(customer_id,product_id))
+        INSERT INTO wishlist(customer_id, product_id)
+        VALUES(%s, %s)
+        """, (customer_id, product_id))
 
         conn.commit()
 
+        flash("❤️ Product added to wishlist!")
+
+    else:
+        flash("❤️ Product is already in your wishlist!")
+
     cursor.close()
     conn.close()
-    flash("❤️ Product added to wishlist!")
+
     return redirect(url_for('home'))
 @app.route('/wishlist')
 def wishlist():
@@ -888,10 +931,31 @@ def product_details(product_id):
     )
 @app.route('/add_review/<int:product_id>', methods=['POST'])
 def add_review(product_id):
+
+    if 'user_id' not in session:
+        flash("Please login first.")
+        return redirect(url_for('login'))
+
     conn = connect_db()
     cursor = conn.cursor()
 
-    customer_id = 101
+    user_id = session['user_id']
+
+    cursor.execute("""
+    SELECT customer_id
+    FROM customers
+    WHERE user_id=%s
+    """, (user_id,))
+
+    customer = cursor.fetchone()
+
+    if not customer:
+        flash("Customer profile not found.")
+        cursor.close()
+        conn.close()
+        return redirect(url_for('home'))
+
+    customer_id = customer[0]
 
     rating = request.form['rating']
     review = request.form['review']
@@ -899,7 +963,6 @@ def add_review(product_id):
     cursor.execute("""
     INSERT INTO reviews
     (product_id, customer_id, rating, review, review_date)
-
     VALUES(%s,%s,%s,%s,%s)
     """, (product_id, customer_id, rating, review, date.today()))
 
@@ -908,7 +971,9 @@ def add_review(product_id):
     cursor.close()
     conn.close()
 
-    return redirect(url_for('product_details', product_id=product_id))
+    flash("⭐ Review added successfully!")
+
+    return redirect(url_for('product', product_id=product_id))
 @app.route('/remove_from_wishlist/<int:wishlist_id>')
 def remove_from_wishlist(wishlist_id):
 
@@ -996,5 +1061,119 @@ def move_to_cart(wishlist_id):
     conn.close()
 
     return redirect(url_for('cart'))
+@app.route('/profile')
+def profile():
+    if 'user_id' not in session:
+        flash("Please login first.")
+        return redirect(url_for('login'))
+
+    user_id = session['user_id']
+    
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    SELECT customers.customer_id,
+           users.username,
+           customers.customer_name,
+           customers.phone,
+           customers.email,
+           customers.address
+    FROM users
+    JOIN customers
+    ON users.user_id = customers.user_id
+    WHERE users.user_id=%s
+    """,(user_id,))
+
+    user = cursor.fetchone()
+
+    customer_id = user[0]
+
+    cursor.execute("""
+    SELECT COUNT(*)
+    FROM wishlist
+    WHERE customer_id=%s
+    """,(customer_id,))
+    wishlist = cursor.fetchone()[0]
+
+    cursor.execute("""
+    SELECT COUNT(*)
+    FROM cart
+    WHERE customer_id=%s
+    """,(customer_id,))
+    cart = cursor.fetchone()[0]
+
+    cursor.execute("""
+    SELECT COUNT(*)
+    FROM orders
+    WHERE customer_id=%s
+    """,(customer_id,))
+    orders = cursor.fetchone()[0]
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        "profile.html",
+        user=user,
+        wishlist=wishlist,
+        cart=cart,
+        orders=orders
+    )
+@app.route('/edit_profile', methods=['GET', 'POST'])
+def edit_profile():
+
+    if 'user_id' not in session:
+        flash("Please login first.")
+        return redirect(url_for('login'))
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    user_id = session['user_id']
+
+    cursor.execute("""
+    SELECT customer_name,
+           phone,
+           email,
+           address
+    FROM customers
+    WHERE user_id=%s
+    """, (user_id,))
+
+    customer = cursor.fetchone()
+
+    if request.method == 'POST':
+
+        name = request.form['name']
+        phone = request.form['phone']
+        email = request.form['email']
+        address = request.form['address']
+
+        cursor.execute("""
+        UPDATE customers
+        SET customer_name=%s,
+            phone=%s,
+            email=%s,
+            address=%s
+        WHERE user_id=%s
+        """, (name, phone, email, address, user_id))
+
+        conn.commit()
+
+        cursor.close()
+        conn.close()
+
+        flash("✅ Profile updated successfully!")
+
+        return redirect(url_for('profile'))
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        "edit_profile.html",
+        customer=customer
+    )
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5000, debug=True)
